@@ -94,6 +94,59 @@ footer{margin-top:56px;padding-bottom:40px;text-align:center}
 footer .copy{color:var(--muted);font-size:14px;margin:0 0 4px}
 footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-soft);font-size:18px;margin:0}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+
+/* In-page sign-up form */
+#signup{scroll-margin-top:16px}
+.signup{margin-top:26px;background:linear-gradient(180deg,#17171f 0%,var(--panel) 100%);border:1px solid var(--line-strong);border-radius:20px;padding:26px 20px 22px;box-shadow:0 18px 50px rgba(0,0,0,.45),0 0 40px rgba(217,181,106,.07)}
+@media (min-width:640px){.signup{padding:32px 36px 28px}}
+.signup h3{font-family:var(--serif);color:var(--gold-soft);font-size:clamp(28px,6vw,34px);font-weight:600;margin:0 0 4px;text-align:center;line-height:1.15}
+.signup .signup-sub{text-align:center;color:var(--muted);font-size:15px;margin:0 0 20px}
+.fld{margin:0 0 18px;border:0;padding:0;min-width:0}
+.fld label.lbl,.fld legend.lbl{display:block;color:var(--gold-soft);font-weight:600;font-size:15px;margin:0 0 7px;padding:0}
+.fld .opt{color:var(--muted);font-weight:400}
+.fld input[type=text],.fld input[type=email]{display:block;width:100%;min-height:52px;padding:12px 16px;border-radius:12px;border:1px solid var(--line);background:#0c0c12;color:var(--text);font:inherit;font-size:17px;transition:border-color .2s,box-shadow .2s}
+.fld input::placeholder{color:#8d877a}
+.fld input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(217,181,106,.18)}
+.fld input[aria-invalid=true]{border-color:#e08a7a}
+.hint{color:var(--muted);font-size:14px;margin:7px 0 0;line-height:1.5}
+.hint.warn{color:var(--gold-soft);background:rgba(217,181,106,.08);border-left:2px solid var(--gold);padding:8px 12px;border-radius:0 8px 8px 0}
+.err{color:#f0a898;font-size:14px;margin:7px 0 0;line-height:1.5}
+.err:empty,.hint:empty{display:none}
+.choices{display:grid;gap:10px}
+@media (min-width:560px){.choices{grid-template-columns:1fr 1fr}}
+.choice{position:relative;display:flex;align-items:center;gap:12px;min-height:60px;padding:12px 16px;border-radius:14px;border:1px solid var(--line);background:#0c0c12;cursor:pointer;transition:border-color .2s,background .2s,box-shadow .2s}
+.choice:hover{border-color:var(--line-strong)}
+.choice input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.choice .dot{flex:0 0 22px;height:22px;border-radius:999px;border:2px solid var(--line-strong);display:flex;align-items:center;justify-content:center}
+.choice .dot::after{content:"";width:10px;height:10px;border-radius:999px;background:var(--gold);transform:scale(0);transition:transform .15s}
+.choice .ct{display:flex;flex-direction:column;line-height:1.3}
+.choice .ct b{color:var(--text);font-size:16px}
+.choice .ct small{color:var(--muted);font-size:13.5px}
+.choice:has(input:checked){border-color:var(--gold);background:rgba(217,181,106,.09);box-shadow:0 0 22px rgba(217,181,106,.12)}
+.choice:has(input:checked) .dot{border-color:var(--gold)}
+.choice:has(input:checked) .dot::after{transform:scale(1)}
+.choice:has(input:focus-visible){outline:2px solid var(--gold);outline-offset:3px}
+.choice.pulse{animation:lwpulse 1.1s ease-out 1}
+@keyframes lwpulse{0%{box-shadow:0 0 0 0 rgba(217,181,106,.55)}100%{box-shadow:0 0 0 14px rgba(217,181,106,0)}}
+.submit-row{margin-top:6px}
+.btn-submit{width:100%;border:0;cursor:pointer;font-family:inherit}
+.btn-submit[disabled]{opacity:.7;cursor:progress;transform:none}
+.req-note{text-align:center;color:var(--muted);font-size:13px;margin:10px 0 0}
+.fallback{text-align:center;font-size:13.5px;color:var(--muted);margin:14px 0 0}
+.fallback a{color:var(--muted);text-decoration:underline;text-underline-offset:3px}
+.fallback a:hover{color:var(--gold-soft)}
+.hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
+.confirm{text-align:center;padding:6px 0 2px}
+.confirm .seal{width:64px;height:64px;margin:0 auto 14px;border-radius:999px;border:1px solid var(--gold);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:30px;background:rgba(217,181,106,.08);box-shadow:0 0 30px rgba(217,181,106,.18)}
+.confirm h3{margin-bottom:8px}
+.confirm p{color:var(--text);font-size:16px;line-height:1.6;margin:0 auto 12px;max-width:540px}
+.confirm .who{color:var(--gold-soft);font-weight:600}
+.confirm ol{text-align:left;max-width:520px;margin:4px auto 18px;padding-left:22px;color:var(--text);font-size:15.5px;line-height:1.55}
+.confirm ol li{margin:6px 0}
+.confirm .btn{margin-top:6px;min-width:min(100%,320px)}
+.confirm .again{display:block;margin:16px auto 0;background:none;border:0;color:var(--muted);font:inherit;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.signup [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){.choice.pulse{animation:none}.fld input{transition:none}}
 </style>
 </head>
 <body>
@@ -113,7 +166,7 @@ footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-soft);
 
 <div class="wrap intro">
   <p class="lead">Read Scripture, walk through its stories in painted scenes, and meet the people and places of the Bible, all in one quiet, beautiful app.</p>
-  <div class="hero-cta"><a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdt6FM8u5ebHEmEjACGI0Dx7kYClq0v68U30zwPJ5lCp6QBwg/viewform" target="_blank" rel="noopener noreferrer">Become a tester<span class="sr"> (opens the sign-up form in a new tab)</span></a></div>
+  <div class="hero-cta"><a class="btn btn-gold" href="#signup" data-goto-signup>Become a tester</a></div>
   <div class="rule" aria-hidden="true"><span></span><i>&#10022;</i><span></span></div>
   <p class="verse">&ldquo;Thy word is a lamp unto my feet, and a light unto my path.&rdquo;</p>
   <p class="ref">Psalm 119:105 (KJV)</p>
@@ -168,7 +221,7 @@ footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-soft);
         <li>There are <strong>20 Android tester spots</strong>. Once they're filled, new sign-ups join a waitlist.</li>
         <li>Android testers get the full app free.</li>
       </ul>
-      <a class="btn btn-gold" href="https://docs.google.com/forms/d/e/1FAIpQLSdt6FM8u5ebHEmEjACGI0Dx7kYClq0v68U30zwPJ5lCp6QBwg/viewform" target="_blank" rel="noopener noreferrer">Become a tester<span class="sr"> (opens the sign-up form in a new tab)</span></a>
+      <a class="btn btn-gold" href="#signup" data-goto-signup="android">Become a tester<span class="sr"> on Android</span></a>
     </div>
     <div class="path">
       <div class="kicker">iPhone &middot; iOS</div>
@@ -180,10 +233,86 @@ footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-soft);
       <div class="path-actions">
         <a class="btn btn-gold" href="https://qsentyou.github.io/living-word/">Use Living Word on the web now</a>
         <p class="home-hint">Tip: in Safari, tap Share, then Add to Home Screen.</p>
-        <a class="btn btn-outline" href="https://docs.google.com/forms/d/e/1FAIpQLSdt6FM8u5ebHEmEjACGI0Dx7kYClq0v68U30zwPJ5lCp6QBwg/viewform" target="_blank" rel="noopener noreferrer">Notify me about the iPhone app<span class="sr"> (opens the sign-up form in a new tab)</span></a>
+        <a class="btn btn-outline" href="#signup" data-goto-signup="iphone">Notify me about the iPhone app</a>
       </div>
     </div>
   </div>
+
+  <div class="signup" id="signup">
+    <div id="signupFormWrap">
+      <h3 id="signupTitle">Join the test</h3>
+      <p class="signup-sub">Sign up right here. It takes less than a minute.</p>
+      <form id="testerForm" action="https://docs.google.com/forms/d/e/1FAIpQLSdt6FM8u5ebHEmEjACGI0Dx7kYClq0v68U30zwPJ5lCp6QBwg/formResponse" method="post" target="lwFormSink" novalidate aria-labelledby="signupTitle">
+        <div class="fld">
+          <label class="lbl" for="fName">First name</label>
+          <input type="text" id="fName" name="entry.720164115" autocomplete="given-name" maxlength="80" required aria-describedby="eName">
+          <p class="err" id="eName" role="alert"></p>
+        </div>
+
+        <fieldset class="fld" aria-describedby="ePhone">
+          <legend class="lbl">Which phone do you use?</legend>
+          <div class="choices">
+            <label class="choice" id="choiceAndroid">
+              <input type="radio" name="entry.1293191215" value="Android (I want to be a tester)" required>
+              <span class="dot" aria-hidden="true"></span>
+              <span class="ct"><b>Android</b><small>I want to be a tester</small></span>
+            </label>
+            <label class="choice" id="choiceIphone">
+              <input type="radio" name="entry.1293191215" value="iPhone (notify me when iOS is ready)">
+              <span class="dot" aria-hidden="true"></span>
+              <span class="ct"><b>iPhone</b><small>Notify me when iOS is ready</small></span>
+            </label>
+          </div>
+          <p class="err" id="ePhone" role="alert"></p>
+        </fieldset>
+
+        <div class="fld">
+          <label class="lbl" for="fEmail">Email</label>
+          <input type="email" id="fEmail" name="entry.1366157071" autocomplete="email" inputmode="email" autocapitalize="none" spellcheck="false" maxlength="120" required aria-describedby="hEmail wEmail eEmail">
+          <p class="hint" id="hEmail">Android testers: use the Gmail signed in on your Android phone's Play Store.</p>
+          <p class="hint warn" id="wEmail" hidden></p>
+          <p class="err" id="eEmail" role="alert"></p>
+        </div>
+
+        <div class="fld">
+          <label class="lbl" for="fModel">Phone model <span class="opt">(optional)</span></label>
+          <input type="text" id="fModel" name="entry.700964905" maxlength="80" placeholder="e.g. Samsung Galaxy S24">
+        </div>
+
+        <div class="hp" aria-hidden="true"><label>Leave this empty <input type="text" id="fHp" tabindex="-1" autocomplete="off"></label></div>
+        <input type="hidden" name="entry.1293191215_sentinel" value="">
+        <input type="hidden" name="fvv" value="1">
+        <input type="hidden" name="pageHistory" value="0">
+
+        <div class="submit-row"><button class="btn btn-gold btn-submit" type="submit" id="fSubmit">Sign up</button></div>
+        <p class="req-note">Android tester program &middot; iPhone users can join the notify list</p>
+        <p class="err" id="eForm" role="alert" style="text-align:center"></p>
+      </form>
+    </div>
+
+    <div class="confirm" id="confirmAndroid" hidden tabindex="-1" role="status" aria-live="polite">
+      <div class="seal" aria-hidden="true">&#10003;</div>
+      <h3>Thank you<span class="who" data-name></span>! You're signed up.</h3>
+      <p>Here's what happens next:</p>
+      <ol>
+        <li>We'll add <span class="who" data-email>your Google email</span> to the Living Word Google Play Closed Test.</li>
+        <li>Then we'll email you your private Google Play opt-in link and download link.</li>
+        <li>Open that link on your Android phone, tap <strong>Become a tester</strong>, then install Living Word from Google Play.</li>
+      </ol>
+      <a class="btn btn-gold" href="https://qsentyou.github.io/living-word/">Try Living Word on the web right now</a>
+    </div>
+
+    <div class="confirm" id="confirmIphone" hidden tabindex="-1" role="status" aria-live="polite">
+      <div class="seal" aria-hidden="true">&#10003;</div>
+      <h3>Thank you<span class="who" data-name></span>! You're on the iPhone list.</h3>
+      <p>We'll let you know at <span class="who" data-email>your email</span> when the iPhone app is ready. Until then, you can use the full Living Word app on the web.</p>
+      <a class="btn btn-gold" href="https://qsentyou.github.io/living-word/">Open Living Word on the web now</a>
+      <p class="home-hint" style="margin-top:10px">Tip: in Safari, tap Share, then Add to Home Screen.</p>
+    </div>
+
+    <p class="fallback">Having trouble with the form? <a href="https://docs.google.com/forms/d/e/1FAIpQLSdt6FM8u5ebHEmEjACGI0Dx7kYClq0v68U30zwPJ5lCp6QBwg/viewform" target="_blank" rel="noopener noreferrer">Open the backup form<span class="sr"> (opens in a new tab)</span></a></p>
+  </div>
+  <iframe name="lwFormSink" id="lwFormSink" title="Sign-up submission" aria-hidden="true" tabindex="-1" style="position:absolute;width:0;height:0;border:0;visibility:hidden"></iframe>
   <p class="privacy">Your Gmail is used only to add you to the Google Play test. The sign-up form opens in a new tab. A cookie-free visit counter (GoatCounter) counts page views on this page.</p>
 </section>
 </main>
@@ -194,5 +323,117 @@ footer .motto{font-family:var(--serif);font-style:italic;color:var(--gold-soft);
   <p class="motto">Anon. Patriot. Miles Christi.</p>
 </footer>
 <script data-goatcounter="https://livingwordtesters.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+  var form=document.getElementById('testerForm');
+  if(!form) return;
+  var wrap=document.getElementById('signupFormWrap');
+  var signup=document.getElementById('signup');
+  var nameEl=document.getElementById('fName');
+  var emailEl=document.getElementById('fEmail');
+  var modelEl=document.getElementById('fModel');
+  var hp=document.getElementById('fHp');
+  var submitBtn=document.getElementById('fSubmit');
+  var sink=document.getElementById('lwFormSink');
+  var radios=form.querySelectorAll('input[name="entry.1293191215"]');
+  var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var EMAIL_RE=/^[a-z0-9.!#$%&'*+/=?^_`{|}~-]+@[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?(?:\.[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)+$/;
+  var pending=null;
+
+  function phone(){for(var i=0;i<radios.length;i++){if(radios[i].checked)return radios[i].value.indexOf('Android')===0?'android':'iphone';}return '';}
+  function setErr(el,id,msg){document.getElementById(id).textContent=msg||'';if(msg)el.setAttribute('aria-invalid','true');else el.removeAttribute('aria-invalid');}
+  function cleanEmail(){var v=emailEl.value.replace(/\s+/g,'').toLowerCase();if(v!==emailEl.value)emailEl.value=v;return v;}
+  function gmailHint(){
+    var w=document.getElementById('wEmail');
+    var v=emailEl.value.trim().toLowerCase();
+    var show=phone()==='android'&&EMAIL_RE.test(v)&&!/@(gmail\.com|googlemail\.com)$/.test(v);
+    w.hidden=!show;
+    w.textContent=show?'Make sure this is the Google account signed into Play Store on your Android phone.':'';
+  }
+  function validate(focus){
+    var ok=true,first=null;
+    nameEl.value=nameEl.value.trim().replace(/\s+/g,' ');
+    if(!nameEl.value){setErr(nameEl,'eName','Please enter your first name.');ok=false;first=first||nameEl;}else setErr(nameEl,'eName','');
+    if(!phone()){document.getElementById('ePhone').textContent='Please choose Android or iPhone.';ok=false;first=first||radios[0];}else document.getElementById('ePhone').textContent='';
+    var v=cleanEmail();
+    if(!v){setErr(emailEl,'eEmail','Please enter your email.');ok=false;first=first||emailEl;}
+    else if(!EMAIL_RE.test(v)){setErr(emailEl,'eEmail','That email doesn\u2019t look right. Please check it, for example name@gmail.com.');ok=false;first=first||emailEl;}
+    else setErr(emailEl,'eEmail','');
+    gmailHint();
+    if(!ok&&focus&&first)first.focus({preventScroll:false});
+    return ok;
+  }
+
+  function scrollToSignup(){
+    signup.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+  function preselect(kind){
+    if(kind!=='android'&&kind!=='iphone')return;
+    if(!wrap.hidden){
+      for(var i=0;i<radios.length;i++){var k=radios[i].value.indexOf('Android')===0?'android':'iphone';radios[i].checked=(k===kind);}
+      document.getElementById('ePhone').textContent='';
+      var c=document.getElementById(kind==='android'?'choiceAndroid':'choiceIphone');
+      c.classList.remove('pulse');void c.offsetWidth;c.classList.add('pulse');
+      gmailHint();
+    }
+  }
+  document.addEventListener('click',function(e){
+    var a=e.target.closest?e.target.closest('[data-goto-signup]'):null;
+    if(!a)return;
+    e.preventDefault();
+    var kind=a.getAttribute('data-goto-signup');
+    preselect(kind);
+    scrollToSignup();
+    if(history.replaceState)history.replaceState(null,'','#signup');
+    var delay=reduce?0:650;
+    setTimeout(function(){
+      if(wrap.hidden)return;
+      if(kind&&!nameEl.value)nameEl.focus({preventScroll:true});
+      else if(kind){(phone()==='android'?emailEl:nameEl).focus({preventScroll:true});}
+    },delay);
+  });
+  if(location.hash==='#signup'||location.hash==='#android'||location.hash==='#iphone'){
+    if(location.hash==='#android'||location.hash==='#iphone')preselect(location.hash.slice(1));
+    setTimeout(scrollToSignup,50);
+  }
+
+  for(var i=0;i<radios.length;i++)radios[i].addEventListener('change',function(){document.getElementById('ePhone').textContent='';gmailHint();});
+  nameEl.addEventListener('blur',function(){if(nameEl.getAttribute('aria-invalid'))validate(false);});
+  emailEl.addEventListener('input',function(){gmailHint();});
+  emailEl.addEventListener('blur',function(){cleanEmail();if(emailEl.value||emailEl.getAttribute('aria-invalid')){var v=emailEl.value;if(!v){setErr(emailEl,'eEmail','Please enter your email.');}else if(!EMAIL_RE.test(v)){setErr(emailEl,'eEmail','That email doesn\u2019t look right. Please check it, for example name@gmail.com.');}else setErr(emailEl,'eEmail','');}gmailHint();});
+
+  function showConfirm(kind,nm,em){
+    var card=document.getElementById(kind==='android'?'confirmAndroid':'confirmIphone');
+    var names=card.querySelectorAll('[data-name]');for(var i=0;i<names.length;i++)names[i].textContent=nm?', '+nm:'';
+    var ems=card.querySelectorAll('[data-email]');for(var j=0;j<ems.length;j++)ems[j].textContent=em;
+    wrap.hidden=true;card.hidden=false;
+    card.focus({preventScroll:true});
+    signup.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  }
+
+  form.addEventListener('submit',function(e){
+    e.preventDefault();
+    document.getElementById('eForm').textContent='';
+    if(!validate(true))return;
+    modelEl.value=modelEl.value.trim().replace(/\s+/g,' ');
+    var kind=phone(),nm=nameEl.value,em=emailEl.value;
+    if(hp.value){showConfirm(kind,nm,em);return;}
+    submitBtn.disabled=true;submitBtn.textContent='Sending\u2026';
+    pending={kind:kind,nm:nm,em:em};
+    try{ if(window.goatcounter&&goatcounter.count)goatcounter.count({path:'signup-'+(kind==='android'?'android':'iphone'),title:'Tester sign-up',event:true}); }catch(x){}
+    form.submit();
+    // The response loads in the hidden iframe; show the confirmation once it lands (or after a short wait).
+    setTimeout(finish,4000);
+  });
+  function finish(){
+    if(!pending)return;
+    var p=pending;pending=null;
+    submitBtn.disabled=false;submitBtn.textContent='Sign up';
+    showConfirm(p.kind,p.nm,p.em);
+  }
+  sink.addEventListener('load',function(){ if(pending)setTimeout(finish,300); });
+})();
+</script>
 </body>
 </html>
